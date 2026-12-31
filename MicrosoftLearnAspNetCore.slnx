@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Infra/Infra.csproj" Id="01ccbd6b-0a10-4b89-b281-7eb0bc662b43" />
+  <Project Path="MicrosoftLearn.Api/MicrosoftLearn.Api.csproj" />
+</Solution>
