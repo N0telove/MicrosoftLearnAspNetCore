@@ -14,10 +14,9 @@ public class Produto
     public int CategoriaId { get; private set; }
     public Categoria? Categoria { get; private set; }
 
-    public Produto(int id, string sku, string nome,
+    public Produto(string sku, string nome,
         decimal preco, int estoque, int categoriaId)
     {
-        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(id, 0);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(preco, 0);
         ArgumentOutOfRangeException.ThrowIfLessThan(estoque, 0);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(categoriaId, 0);
@@ -25,7 +24,6 @@ public class Produto
         ArgumentException.ThrowIfNullOrWhiteSpace(nome);
 
 
-        Id = id;
         Sku = sku;
         Nome = nome;
         Preco = preco;

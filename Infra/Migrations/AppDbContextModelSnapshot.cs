@@ -39,7 +39,11 @@ namespace Infra.Migrations
                         .HasColumnType("NVARCHAR(100)");
 
                     b.HasKey("Id")
-                        .HasName("CategoriaId");
+                        .HasName("PK_Categorias");
+
+                    b.HasIndex("Nome")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Categorias_Nome");
 
                     b.ToTable("Categorias", (string)null);
                 });
@@ -62,22 +66,23 @@ namespace Infra.Migrations
 
                     b.Property<string>("Nome")
                         .IsRequired()
-                        .HasColumnType("NVARCHAR(150)");
+                        .HasMaxLength(100)
+                        .HasColumnType("NVARCHAR(100)");
 
                     b.Property<decimal>("Preco")
                         .HasColumnType("DECIMAL(10, 2)");
 
                     b.Property<string>("Sku")
                         .IsRequired()
+                        .HasMaxLength(40)
                         .HasColumnType("NVARCHAR(40)");
 
                     b.HasKey("Id")
-                        .HasName("ProdutoId");
+                        .HasName("PK_Produtos");
 
                     b.HasIndex("CategoriaId");
 
                     b.HasIndex("Nome")
-                        .IsUnique()
                         .HasDatabaseName("IX_Produtos_Nome");
 
                     b.HasIndex("Sku")
@@ -86,9 +91,9 @@ namespace Infra.Migrations
 
                     b.ToTable("Produtos", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Produtos_Estoque", "[Estoque] > 0");
+                            t.HasCheckConstraint("CK_Produtos_Estoque", "[Estoque] >= 0");
 
-                            t.HasCheckConstraint("CK_Produtos_Preco", "[Preco] >= 0");
+                            t.HasCheckConstraint("CK_Produtos_Preco", "[Preco] > 0");
                         });
                 });
 
